@@ -1,0 +1,100 @@
+[project]
+name = "funcref"
+version = "1.0.0"
+description = "A tiny package that gives a function a reference to itself."
+readme = "README.md"
+
+authors = [
+	{ name = "Hoàng Long", email = "hoanglongcodes@gmail.com" }
+]
+
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.8"
+
+dependencies = []
+
+keywords = [
+	"function",
+	"function reference",
+	"self reference",
+	"callable",
+	"callable reference",
+	"function metadata",
+	"introspection",
+	"decorator",
+]
+
+classifiers = [
+	"Development Status :: 5 - Production/Stable",
+	"Intended Audience :: Developers",
+	"Operating System :: OS Independent",
+	"Programming Language :: Python :: 3",
+	"Programming Language :: Python :: 3 :: Only",
+	"Programming Language :: Python :: 3.8",
+	"Programming Language :: Python :: 3.9",
+	"Programming Language :: Python :: 3.10",
+	"Programming Language :: Python :: 3.11",
+	"Programming Language :: Python :: 3.12",
+	"Programming Language :: Python :: 3.13",
+	"Programming Language :: Python :: 3.14",
+	"Programming Language :: Python :: 3.15",
+	"Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/Hoang-Long2012/funcref"
+Repository = "https://github.com/Hoang-Long2012/funcref"
+Issues = "https://github.com/Hoang-Long2012/funcref/issues"
+Changelog = "https://github.com/Hoang-Long2012/funcref/blob/main/changelog.md"
+
+[tool.uv]
+default-groups = ["dev"]
+link-mode = "copy"
+trusted-publishing = "automatic"
+
+[tool.ruff]
+src = ["src", "tests"]
+indent-width = 4
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ty.src]
+include = ["src"]
+respect-ignore-files = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --cov -p no:cacheprovider"
+strict_config = true
+strict_markers = true
+
+[tool.coverage.run]
+source_pkgs = ["funcref"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+skip_covered = true
+show_missing = true
+
+[tool.coverage.html]
+skip_covered = true
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+	"coverage>=7.6.1",
+	"pytest>=8.3.5",
+	"pytest-cov>=5.0.0",
+	"ruff>=0.17.6",
+	"twine>=6.1.0",
+	"ty>=1.2.0",
+]
